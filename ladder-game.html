@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>사다리 게임 🎯</title>
+    <link rel="stylesheet" href="ladder-game.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🎯 사다리 게임</h1>
+            <p class="subtitle">누가 꽝을 뽑을까요?</p>
+        </header>
+
+        <div class="game-container" id="gameContainer">
+            <!-- Start Screen -->
+            <div class="start-screen" id="startScreen">
+                <div class="players-display">
+                    <div class="player-card">
+                        <div class="player-avatar">👩</div>
+                        <div class="player-name">민영</div>
+                    </div>
+                    <div class="player-card">
+                        <div class="player-avatar">👨</div>
+                        <div class="player-name">현진</div>
+                    </div>
+                    <div class="player-card">
+                        <div class="player-avatar">👧</div>
+                        <div class="player-name">가인</div>
+                    </div>
+                    <div class="player-card">
+                        <div class="player-avatar">👩‍🦰</div>
+                        <div class="player-name">세은</div>
+                    </div>
+                </div>
+                <button class="start-button" onclick="startGame()">게임 시작!</button>
+            </div>
+
+            <!-- Ladder Canvas -->
+            <div class="ladder-screen" id="ladderScreen" style="display: none;">
+                <div class="ladder-wrapper">
+                    <div class="players-top">
+                        <div class="player-top" data-player="0">
+                            <span class="player-avatar-small">👩</span>
+                            <span>민영</span>
+                        </div>
+                        <div class="player-top" data-player="1">
+                            <span class="player-avatar-small">👨</span>
+                            <span>현진</span>
+                        </div>
+                        <div class="player-top" data-player="2">
+                            <span class="player-avatar-small">👧</span>
+                            <span>가인</span>
+                        </div>
+                        <div class="player-top" data-player="3">
+                            <span class="player-avatar-small">👩‍🦰</span>
+                            <span>세은</span>
+                        </div>
+                    </div>
+                    
+                    <canvas id="ladderCanvas"></canvas>
+                    
+                    <div class="results-bottom">
+                        <div class="result-box" data-result="0">
+                            <div class="result-content hidden">?</div>
+                        </div>
+                        <div class="result-box" data-result="1">
+                            <div class="result-content hidden">?</div>
+                        </div>
+                        <div class="result-box" data-result="2">
+                            <div class="result-content hidden">?</div>
+                        </div>
+                        <div class="result-box" data-result="3">
+                            <div class="result-content hidden">?</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button class="control-button" onclick="revealResults()">결과 공개!</button>
+                    <button class="control-button secondary" onclick="resetGame()">다시 하기</button>
+                </div>
+            </div>
+
+            <!-- Result Screen -->
+            <div class="result-screen" id="resultScreen" style="display: none;">
+                <div class="final-results" id="finalResults"></div>
+                
+                <div class="action-buttons">
+                    <button class="action-button" onclick="showHistory()">기록 보기</button>
+                    <button class="action-button" onclick="shareResult()">결과 공유</button>
+                    <button class="action-button secondary" onclick="resetGame()">새 게임</button>
+                </div>
+            </div>
+
+            <!-- History Modal -->
+            <div class="modal" id="historyModal" style="display: none;">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>게임 기록</h2>
+                        <button class="close-button" onclick="closeHistory()">&times;</button>
+                    </div>
+                    <div class="modal-body" id="historyList"></div>
+                    <div class="modal-footer">
+                        <button class="action-button secondary" onclick="clearHistory()">기록 삭제</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="ladder-game.js"></script>
+</body>
+</html>
